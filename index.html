@@ -243,4 +243,22 @@ async function prepareDiscoveryCaption(id) {
 
 const talks=[['Becky','Sawasdee kha! Mee khao mai kha?','Hello! Is there any news?'],['Love','Ror sakru na kha! Chan kamlang check yu kha.','Please wait! I am checking it.'],['Film','Chan ja tham caption hai kha!','I will prepare the caption!'],['Charlotte','Thuk khon phrom rue yang kha?','Is everyone ready?'],['Becky','Mee announcement mai ma kha!','A new announcement has arrived!']];
 let talkIndex=0;
-function nextTalk(){talkIndex=(talkIndex+1)%talks.length;let t=talks[talkIndex];document.getElementById('conversation').innerHTML='<strong>'+t[0]+':</strong> '+t[1]+'<small>'+t[2]+'</small>';let target={Becky:'becky',Love:'love',Film:'film',Charlotte:'charlotte'}[t[0]];let bubble=document.querySelector('#'+target+' .talk-bubble');if(bubble){bubble.innerHTML=t[1]+'<small>'+t[2]+'</small>';bubble.classList.add('show');setTimeout(()=>bubble
+function nextTalk(){talkIndex=(talkIndex+1)%talks.length;let t=talks[talkIndex];document.getElementById('conversation').innerHTML='<strong>'+t[0]+':</strong> '+t[1]+'<small>'+t[2]+'</small>';let target={Becky:'becky',Love:'love',Film:'film',Charlotte:'charlotte'}[t[0]];let bubble=document.querySelector('#'+target+' .talk-bubble');if(bubble){bubble.innerHTML=t[1]+'<small>'+t[2]+'</small>';bubble.classList.add('show');setTimeout(()=>bubble.classList.remove('show'),5200)}}
+setInterval(nextTalk,6500);
+setTimeout(nextTalk,1200);
+function saveKeywords(){localStorage.setItem('glKeywords',document.getElementById('keywords').value);document.getElementById('savedKeywords').textContent='Watchlist saved on this device. Database watchlist is managed separately.'}
+function addAlbum(){let name=document.getElementById('newAlbum').value.trim();if(!name)return;document.getElementById('album').add(new Option(name,name));document.getElementById('captionAlbum').add(new Option(name,name));document.getElementById('newAlbum').value=''}
+function preparePost(){let news=document.getElementById('news').value.trim();if(!news){alert('Please enter the news details first.');return}let album=document.getElementById('captionAlbum').value;let drafts=JSON.parse(localStorage.getItem('glDrafts')||'[]');drafts.push({news,album});localStorage.setItem('glDrafts',JSON.stringify(drafts));document.getElementById('draftStatus').textContent='Draft saved for album: '+album;showDrafts()}
+function escapeHTML(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showDrafts(){let drafts=JSON.parse(localStorage.getItem('glDrafts')||'[]');document.getElementById('draftList').innerHTML=drafts.length?drafts.map(d=>'<div class="card"><strong>Album: '+escapeHTML(d.album)+'</strong><p>'+escapeHTML(d.news)+'</p></div>').join(''):'No drafts yet.'}
+let paused=false;
+function pauseOffice(){paused=!paused;document.querySelectorAll('.character').forEach(c=>{if(paused){c.classList.remove('walking');c.style.transition='none'}else{c.style.transition='left 2.2s linear,top 2.2s linear';moveCharacter(c)}})}
+const jobs=[{id:'becky',spots:[[12,275],[20,330],[42,280],[16,390]],status:['scouting','checking X','found an update','walking to team']},{id:'love',spots:[[36,300],[31,350],[53,310],[39,390]],status:['checking facts','reading source','verifying date','reporting back']},{id:'film',spots:[[62,300],[72,350],[54,390],[67,275]],status:['writing','editing caption','saving draft','sharing update']},{id:'charlotte',spots:[[86,275],[80,360],[59,330],[88,390]],status:['supervising','team check-in','reviewing work','walking around']}];
+function moveCharacter(c){if(paused)return;let j=jobs.find(x=>x.id===c.id),spot=j.spots[Math.floor(Math.random()*j.spots.length)];let old=parseFloat(c.style.left)||50;c.classList.toggle('facing-left',spot[0]<old);c.classList.add('walking');c.classList.remove('sitting','working');c.style.left=spot[0]+'%';c.style.top=spot[1]+'px';c.querySelector('.status-pill').textContent=j.status[Math.floor(Math.random()*j.status.length)];let wait=2200+Math.random()*1800;setTimeout(()=>{if(paused)return;c.classList.remove('walking');if(Math.random()>.35){c.classList.add('working');c.querySelector('.status-pill').textContent='working at desk'}else{c.classList.add('sitting');c.querySelector('.status-pill').textContent='taking a break'}setTimeout(()=>moveCharacter(c),1800+Math.random()*1700)},wait)}
+jobs.forEach(j=>{let c=document.getElementById(j.id);setTimeout(()=>moveCharacter(c),Math.random()*1200)});
+showDrafts();
+loadWatchlistFromSupabase();
+loadMonitoringResults();
+</script>
+</body>
+</html>
