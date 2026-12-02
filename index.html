@@ -194,7 +194,7 @@ async function loadWatchlistFromSupabase() {
 '</p><p class="muted">' + source + ' • ' + date +
 '</p><p>Status: ' + status + '</p>' + link +
 '<button class="action" onclick="prepareDiscoveryCaption(' +
-JSON.stringify(item.id) + ')">✍️ Prepare Caption</button></div>';
+item.id + '\')">✍️ Prepare Caption</button></div>';
     }).join("");
 
   } catch (err) {
