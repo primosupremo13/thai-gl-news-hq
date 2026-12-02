@@ -125,7 +125,8 @@ ViewMim</textarea><button class="action" onclick="saveKeywords()">Save watchlist
 </div>
   </section>
 <section id="albums" class="panel"><h2>🖼️ Facebook Album Manager</h2><div class="card"><label>Choose an album</label><select id="album"><option>MilkLove</option><option>NamtanFilm</option><option>FreenBecky</option><option>EngLot</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option><option>General Thai GL News</option></select><label>Add another album</label><input id="newAlbum" placeholder="Enter album name"><button class="action" onclick="addAlbum()">Add album</button><p class="muted">Album selection is currently local. Facebook uploads need your Page connection and permissions.</p></div></section>
-<section id="captions" class="panel"><h2>✍️ Caption Creator</h2><div class="card"><label>News or event details</label><textarea id="news" rows="5" placeholder="Paste the announcement here..."></textarea><label>Choose an album</label><select id="captionAlbum"><option>MilkLove</option><option>NamtanFilm</option><option>Janjingjing</option><option>LenaMiu</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option></select><button class="action" onclick="preparePost()">Save draft</button><p id="draftStatus" class="muted"></p></div></section>
+<section id="captions" class="panel"><h2>✍️ Caption Creator</h2><div class="card"><label>News or event details</label><textarea id="news" rows="5" placeholder="Paste the announcement here..."></textarea><label>Choose an album</label><select id="captionAlbum"><option>MilkLove</option><option>NamtanFilm</option><option>Janjingjing</option><option>LenaMiu</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option></select>
+  <button class="action" onclick="preparePost()">Save draft</button><p id="draftStatus" class="muted"></p></div></section>
 <section id="approval" class="panel"><h2>📣 Approval Queue</h2><div class="card"><p>Your saved drafts will appear here for review.</p><div id="draftList">No drafts yet.</div></div></section>
 </main>
 <footer>Thai GL News HQ 💗 Independent newsroom project</footer>
@@ -193,7 +194,7 @@ async function loadWatchlistFromSupabase() {
         '</strong><p>' + title +
 '</p><p class="muted">' + source + ' • ' + date +
 '</p><p>Status: ' + status + '</p>' + link +
-'<button class="action" onclick="prepareDiscoveryCaption(' +
+''<button class="action" onclick="prepareDiscoveryCaption(\'' +
 item.id + '\')">✍️ Prepare Caption</button></div>';
     }).join("");
 
