@@ -191,14 +191,44 @@ async function loadWatchlistFromSupabase() {
 
       return '<div class="card"><strong>' + artist +
         '</strong><p>' + title +
-        '</p><p class="muted">' + source + ' • ' + date +
-        '</p><p>Status: ' + status + '</p>' + link + '</div>';
+'</p><p class="muted">' + source + ' • ' + date +
+'</p><p>Status: ' + status + '</p>' + link +
+'<button class="action" onclick="prepareDiscoveryCaption(' +
+JSON.stringify(item.id) + ')">✍️ Prepare Caption</button></div>';
     }).join("");
 
   } catch (err) {
     box.textContent = "Could not load discoveries: " + err.message;
   }
 }
+  async function prepareDiscoveryCaption(id) {
+  try {
+    const { data, error } = await supabaseClient
+      .from("gl_monitoring_results")
+      .select("artist_name,post_text,source_url")
+      .eq("id", id)
+      .single();
+
+    if (error) throw error;
+
+    document.getElementById("news").value =
+      data.post_text + "\n\nSource: " + data.source_url;
+
+    const album = document.getElementById("captionAlbum");
+    const match = [...album.options].find(
+      option => option.value.toLowerCase() === data.artist_name.toLowerCase()
+    );
+
+    if (match) album.value = match.value;
+
+    showTab("captions", document.querySelector('nav button[onclick*="captions"]'));
+    document.getElementById("draftStatus").textContent =
+      "Article loaded! Review and edit your caption, then tap Save draft.";
+
+  } catch (err) {
+    alert("Could not prepare caption: " + err.message);
+  }
+  }
 function showTab(id,button){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');button.classList.add('active')}
 const talks=[['Becky','Sawasdee kha! Mee khao mai kha?','Hello! Is there any news?'],['Love','Ror sakru na kha! Chan kamlang check yu kha.','Please wait! I am checking it.'],['Film','Chan ja tham caption hai kha!','I will prepare the caption!'],['Charlotte','Thuk khon phrom rue yang kha?','Is everyone ready?'],['Becky','Mee announcement mai ma kha!','A new announcement has arrived!']];
 let talkIndex=0;
