@@ -116,6 +116,13 @@ LookmheeSonya
 EmiBonnie
 MeenBabe
 ViewMim</textarea><button class="action" onclick="saveKeywords()">Save watchlist</button><p id="savedKeywords" class="muted"></p></div><div class="card"><h3>Sources</h3><p>𝕏 / Twitter</p><p>Official event organizers</p><p class="muted">Automatic monitoring needs a supported data connection. This version stores your watchlist only.</p></div></section>
+  <section id="discoveries" class="panel">
+<h2>📰 Latest Discoveries</h2>
+<div class="card">
+<button class="action" onclick="loadMonitoringResults()">↻ Refresh discoveries</button>
+<div id="monitoringResults" class="muted">Loading discoveries...</div>
+</div>
+  </section>
 <section id="albums" class="panel"><h2>🖼️ Facebook Album Manager</h2><div class="card"><label>Choose an album</label><select id="album"><option>MilkLove</option><option>NamtanFilm</option><option>FreenBecky</option><option>EngLot</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option><option>General Thai GL News</option></select><label>Add another album</label><input id="newAlbum" placeholder="Enter album name"><button class="action" onclick="addAlbum()">Add album</button><p class="muted">Album selection is currently local. Facebook uploads need your Page connection and permissions.</p></div></section>
 <section id="captions" class="panel"><h2>✍️ Caption Creator</h2><div class="card"><label>News or event details</label><textarea id="news" rows="5" placeholder="Paste the announcement here..."></textarea><label>Choose an album</label><select id="captionAlbum"><option>MilkLove</option><option>NamtanFilm</option><option>Janjingjing</option><option>LenaMiu</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option></select><button class="action" onclick="preparePost()">Save draft</button><p id="draftStatus" class="muted"></p></div></section>
 <section id="approval" class="panel"><h2>📣 Approval Queue</h2><div class="card"><p>Your saved drafts will appear here for review.</p><div id="draftList">No drafts yet.</div></div></section>
@@ -151,7 +158,46 @@ async function loadWatchlistFromSupabase() {
 }
 </script>
 
-<script>
+<script>async function loadMonitoringResults() {
+  const box = document.getElementById("monitoringResults");
+  box.textContent = "Loading latest discoveries...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("gl_monitoring_results")
+      .select("id,artist_name,source_name,source_url,post_text,status,published_at")
+      .order("published_at", { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      box.textContent = "No discoveries yet.";
+      return;
+    }
+
+    box.innerHTML = data.map(item => {
+      const title = escapeHTML(item.post_text || "Untitled discovery");
+      const artist = escapeHTML(item.artist_name || "Unknown");
+      const source = escapeHTML(item.source_name || "Unknown source");
+      const status = escapeHTML(item.status || "pending");
+      const date = item.published_at
+        ? escapeHTML(new Date(item.published_at).toLocaleString())
+        : "Date unavailable";
+      const link = /^https?:\/\//i.test(item.source_url || "")
+        ? '<p><a href="' + escapeHTML(item.source_url) + '" target="_blank" rel="noopener">Open original source ↗</a></p>'
+        : "";
+
+      return '<div class="card"><strong>' + artist +
+        '</strong><p>' + title +
+        '</p><p class="muted">' + source + ' • ' + date +
+        '</p><p>Status: ' + status + '</p>' + link + '</div>';
+    }).join("");
+
+  } catch (err) {
+    box.textContent = "Could not load discoveries: " + err.message;
+  }
+}
 function showTab(id,button){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.add('active');button.classList.add('active')}
 const talks=[['Becky','Sawasdee kha! Mee khao mai kha?','Hello! Is there any news?'],['Love','Ror sakru na kha! Chan kamlang check yu kha.','Please wait! I am checking it.'],['Film','Chan ja tham caption hai kha!','I will prepare the caption!'],['Charlotte','Thuk khon phrom rue yang kha?','Is everyone ready?'],['Becky','Mee announcement mai ma kha!','A new announcement has arrived!']];
 let talkIndex=0;
@@ -170,6 +216,7 @@ function moveCharacter(c){if(paused)return;let j=jobs.find(x=>x.id===c.id),spot=
 jobs.forEach(j=>{let c=document.getElementById(j.id);setTimeout(()=>moveCharacter(c),Math.random()*1200)});
 showDrafts();
 loadWatchlistFromSupabase();
+  loadMonitoringResults();
 </script>
 </body>
 </html>
