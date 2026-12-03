@@ -310,4 +310,122 @@ function nextTalk(){
   talkIndex=(talkIndex+1)%talks.length;
   let t=talks[talkIndex];
   document.getElementById('conversation').innerHTML='<strong>'+t[0]+':</strong> '+t[1]+'<small>'+t[2]+'</small>';
-  let target={Becky:'becky',Love:'love',Film:'film'
+  let target={Becky:'becky',Love:'love',Film:'film',Charlotte:'charlotte'};
+  const person=document.getElementById(target[t[0]]);
+  if(person){
+    person.classList.add('working');
+    setTimeout(()=>person.classList.remove('working'),1800);
+  }
+}
+
+let officePaused=false;
+
+function pauseOffice(){
+  officePaused=!officePaused;
+  document.querySelectorAll('.character').forEach(person=>{
+    person.classList.toggle('walking',!officePaused);
+  });
+}
+
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[char]));
+}
+
+function saveKeywords(){
+  const value=document.getElementById('keywords').value;
+  localStorage.setItem('thaiGLWatchlist',value);
+  document.getElementById('savedKeywords').textContent='Watchlist saved on this device.';
+}
+
+function addAlbum(){
+  const input=document.getElementById('newAlbum');
+  const name=input.value.trim();
+  if(!name){alert('Please enter an album name.');return;}
+  ['album','captionAlbum'].forEach(id=>{
+    const select=document.getElementById(id);
+    const exists=[...select.options].some(o=>o.value.toLowerCase()===name.toLowerCase());
+    if(!exists){
+      const option=document.createElement('option');
+      option.value=name;
+      option.textContent=name;
+      select.add(option);
+    }
+    select.value=name;
+  });
+  input.value='';
+  alert('Album added to the local dropdown.');
+}
+
+function preparePost(){
+  const news=document.getElementById('news').value.trim();
+  if(!news){alert('Please enter your news or event details first.');return;}
+
+  const type=document.getElementById('postType').value;
+  const album=type==='album'?document.getElementById('captionAlbum').value:'';
+  const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
+
+  drafts.unshift({
+    id:Date.now(),
+    text:news,
+    type:type,
+    album:album,
+    created:new Date().toLocaleString()
+  });
+
+  localStorage.setItem('thaiGLDrafts',JSON.stringify(drafts));
+  document.getElementById('draftStatus').textContent='Draft saved successfully!';
+  document.getElementById('news').value='';
+}
+
+function showDrafts(){
+  const box=document.getElementById('draftList');
+  const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
+
+  if(!drafts.length){
+    box.textContent='No drafts yet.';
+    return;
+  }
+
+  box.innerHTML=drafts.map(d=>`
+    <div class="card">
+      <strong>${escapeHTML(d.type==='album'?'Album: '+d.album:'General post')}</strong>
+      <p>${escapeHTML(d.text)}</p>
+      <small>${escapeHTML(d.created)}</small><br>
+      <button class="action" onclick="deleteDraft(${Number(d.id)})">Delete draft</button>
+    </div>
+  `).join('');
+}
+
+function deleteDraft(id){
+  const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
+  localStorage.setItem('thaiGLDrafts',JSON.stringify(drafts.filter(d=>d.id!==id)));
+  showDrafts();
+}
+
+function toggleAlbumChoice(){
+  const isAlbum=document.getElementById('postType').value==='album';
+  document.getElementById('albumChoice').style.display=isAlbum?'block':'none';
+}
+
+function startOffice(){
+  loadWatchlistFromSupabase();
+  loadMonitoringResults();
+  setInterval(()=>{
+    if(!officePaused){
+      document.querySelectorAll('.character').forEach(person=>{
+        const left=10+Math.random()*80;
+        const top=230+Math.random()*100;
+        person.style.left=left+'%';
+        person.style.top=top+'px';
+      });
+    }
+    nextTalk();
+  },5000);
+}
+
+startOffice();
+</script>
+</body>
+</html>
