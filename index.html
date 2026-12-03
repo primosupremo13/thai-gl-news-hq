@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,426 +5,249 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thai GL News HQ</title>
 <style>
-:root{--pink:#f6a8d0;--purple:#38264f;--ink:#21182f}
 *{box-sizing:border-box}
-body{margin:0;background:#211b35;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px;background:#38264f;text-align:center}
-header h1{margin:0;color:#ffb9dc;font-size:clamp(22px,5vw,32px)}
-header p{color:#e7cce8;margin:7px 0 0}
-nav{display:flex;gap:7px;padding:12px;overflow-x:auto;background:#2b223e}
-nav button{background:#49365e;color:white;border:0;padding:12px;border-radius:10px;white-space:nowrap}
-nav button.active{background:#e477b3;color:#271b35}
-main{padding:14px;max-width:1100px;margin:auto}
-.panel{display:none}.panel.active{display:block}
-h2{color:#ffb9dc}
-.muted{color:#d9c6e4;font-size:13px;line-height:1.5}
-.card{background:#382b4b;padding:15px;border-radius:12px;margin:12px 0}
-button,.action{cursor:pointer}
-.action{background:#e477b3;color:#271b35;border:0;border-radius:9px;padding:12px;margin:5px 0;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #b98eb8;margin:7px 0;background:#fff;color:#222}
-label{display:block;margin-top:10px;color:#f7c6e2}
-.office-shell{background:#3a294d;border:4px solid #a982ba;border-radius:16px;padding:9px;box-shadow:0 8px 0 #191326}
-.office-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 5px 12px;color:#fbd5ed;font-size:12px}
-.game-room{position:relative;height:490px;overflow:hidden;border:5px solid #6e527c;border-radius:9px;background-color:#b99fc2;background-image:linear-gradient(90deg,rgba(91,61,104,.17) 2px,transparent 2px),linear-gradient(rgba(91,61,104,.17) 2px,transparent 2px);background-size:32px 32px;image-rendering:pixelated}
-.back-wall{position:absolute;inset:0 0 auto;height:83px;background:#72577f;border-bottom:9px solid #493452}
-.window{position:absolute;top:13px;left:7%;width:22%;height:52px;background:#a9d9e7;border:6px solid #e9c8dc;box-shadow:inset 0 0 0 4px #79aab9}
-.window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;background:#e9c8dc}
-.wall-clock{position:absolute;right:10%;top:17px;width:38px;height:38px;border:5px solid #f6d8a9;border-radius:50%;background:#fff4d9}
-.shelf{position:absolute;left:40%;top:24px;width:22%;height:13px;background:#bd8d75;box-shadow:0 13px 0 #8b654f}
-.plant{position:absolute;right:6%;top:55px;font-size:25px}
-.desk-unit{position:absolute;top:105px;width:20%;height:78px;background:#956b79;border:5px solid #704b65;box-shadow:0 8px 0 #63425b;border-radius:4px;z-index:2}
-.desk-unit:before{content:"";position:absolute;left:18%;top:9px;width:64%;height:35px;background:#26253d;border:5px solid #d7b2ce;box-shadow:inset 0 0 0 4px #6da0aa}
-.desk-unit:after{content:"";position:absolute;left:40%;top:48px;width:20%;height:10px;background:#63425b}
-.desk-unit.one{left:3%}.desk-unit.two{left:27%}.desk-unit.three{left:51%}.desk-unit.four{left:75%}
-.desk-label{position:absolute;top:190px;width:20%;text-align:center;font-size:10px;color:#392643;font-weight:bold}
-.desk-label.one{left:3%}.desk-label.two{left:27%}.desk-label.three{left:51%}.desk-label.four{left:75%}
-.rug{position:absolute;left:18%;right:18%;bottom:18px;height:115px;border:7px solid #9c6e9c;background:#d6a6c7;opacity:.75;border-radius:5px}
-.sofa{position:absolute;bottom:35px;left:5%;width:75px;height:44px;background:#7b557e;border:6px solid #573d68;box-shadow:0 9px 0 #573d68}
-.coffee{position:absolute;bottom:43px;right:8%;width:52px;height:24px;background:#9a705f;border:5px solid #704b55}
-.character{position:absolute;z-index:5;width:54px;height:82px;left:10%;top:245px;transform:translate(-50%,-50%);transition:left 2.2s linear,top 2.2s linear;filter:drop-shadow(3px 4px 0 rgba(44,28,51,.3))}
-.character .name-tag{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:bold;color:#30213c;background:#fff0f7;border:2px solid #8b648e;padding:2px 5px;white-space:nowrap}
-.pixel-person{position:absolute;inset:0;image-rendering:pixelated}
-.hair{position:absolute;left:13px;top:3px;width:29px;height:24px;background:var(--hair);box-shadow:0 7px 0 var(--hair),-4px 8px 0 var(--hair),4px 8px 0 var(--hair)}
-.face{position:absolute;left:18px;top:13px;width:20px;height:19px;background:#f4c6a9;box-shadow:0 5px 0 #e9ad96}
-.eye{position:absolute;left:22px;top:21px;width:3px;height:3px;background:#34233b;box-shadow:10px 0 #34233b}
-.body-pixel{position:absolute;left:13px;top:34px;width:29px;height:24px;background:var(--dress);border:3px solid #49314e}
-.arm{position:absolute;top:37px;width:9px;height:23px;background:#f1bda3;transform-origin:top center}
-.arm.left{left:7px}.arm.right{right:7px}
-.leg{position:absolute;top:56px;width:10px;height:21px;background:#44334f;transform-origin:top center}
-.leg.left{left:17px}.leg.right{right:17px}
-.character.walking .leg.left{animation:step .24s infinite alternate}
-.character.walking .leg.right{animation:step .24s infinite alternate-reverse}
-.character.walking .arm.left{animation:armstep .24s infinite alternate-reverse}
-.character.walking .arm.right{animation:armstep .24s infinite alternate}
-.character.facing-left{transform:translate(-50%,-50%) scaleX(-1)}
-.character.facing-left .name-tag,.character.facing-left .status-pill{transform:translateX(-50%) scaleX(-1)}
-.talk-bubble{position:absolute;left:50%;top:-65px;transform:translateX(-50%);z-index:8;min-width:105px;max-width:145px;padding:7px 8px;background:#fff8fc;color:#35243d;border:2px solid #76527f;border-radius:9px;font-size:10px;line-height:1.3;text-align:center;opacity:0;transition:opacity .2s}
-.talk-bubble.show{opacity:1}
-.talk-bubble small{display:block;margin-top:3px;color:#795e7b;font-size:9px}
-.character.facing-left .talk-bubble{transform:translateX(-50%) scaleX(-1)}
-.character.sitting{top:165px!important;transform:translate(-50%,-10%) scale(.78)}
-.character.sitting .leg{transform:rotate(78deg);height:17px}
-.character.sitting .arm{transform:rotate(28deg)}
-.character.working .arm.right{animation:typing .28s infinite alternate}
-@keyframes step{to{transform:rotate(30deg) translateY(2px)}}
-@keyframes armstep{to{transform:rotate(-24deg)}}
-@keyframes typing{to{transform:rotate(-30deg)}}
-.status-pill{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:9px;color:#392643;background:#fff1f7;padding:3px 5px;border:1px solid #8b648e;white-space:nowrap}
-.office-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 3px 2px}
-.legend{font-size:11px;color:#e9d8ef}
-.speech{background:#fff0f7;color:#39243d;border-radius:12px;padding:12px;margin-top:12px;line-height:1.5}
-.speech small{display:block;color:#775b76;margin-top:5px}
-footer{text-align:center;padding:20px;color:#cbb5d8}
-@media(max-width:520px){.game-room{height:450px}.desk-unit{width:21%;height:67px}.desk-unit.one{left:1%}.desk-unit.two{left:26%}.desk-unit.three{left:51%}.desk-unit.four{left:76%}.desk-label{top:181px;width:21%;font-size:9px}.character{transform:translate(-50%,-50%) scale(.88)}.character.facing-left{transform:translate(-50%,-50%) scaleX(-1) scale(.88)}}
+body{margin:0;background:#111827;color:#f9fafb;font-family:Arial,sans-serif}
+header{background:#1f2937;padding:20px;text-align:center}
+header h1{color:#f9a8d4;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#273449}
+nav button,.action{background:#db2777;color:white;border:0;border-radius:8px;padding:11px;cursor:pointer}
+main{padding:16px;max-width:1100px;margin:auto}
+section{display:none;background:#1f2937;padding:18px;border-radius:12px;margin-bottom:15px}
+section.active{display:block}
+.card{background:#374151;padding:14px;border-radius:9px;margin:10px 0}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;border-radius:7px;border:1px solid #6b7280;background:#111827;color:white}
+textarea{min-height:130px}
+label{color:#f9a8d4;font-weight:bold}
+.character{display:inline-block;padding:10px;margin:5px;background:#831843;border-radius:10px}
+.status{color:#86efac}
 </style>
 </head>
 <body>
-<header><h1>💗 THAI GL NEWS HQ</h1><p>Your animated Thai GL newsroom</p></header>
+
+<header>
+<h1>Thai GL News HQ</h1>
+<p>Your Thai GL News Command Center</p>
+</header>
+
 <nav>
-<button class="active" onclick="showTab('office',this)">🏢 Live Office</button>
-<button onclick="showTab('monitor',this)">🔎 News Monitoring</button>
-<button onclick="showTab('discoveries',this)">📰 Latest Discoveries</button>
-<button onclick="showTab('albums',this)">🖼️ Albums</button>
-<button onclick="showTab('captions',this)">✍️ Captions</button>
-<button onclick="showTab('approval',this)">📣 Approval</button>
+<button onclick="showSection('office')">Live Office</button>
+<button onclick="showSection('news')">News Monitoring</button>
+<button onclick="showSection('discoveries')">Latest Discoveries</button>
+<button onclick="showSection('albums')">Albums</button>
+<button onclick="showSection('captions')">Caption Creator</button>
+<button onclick="showSection('drafts')">Drafts</button>
+<button onclick="showSection('approval')">Approval</button>
 </nav>
+
 <main>
-<section id="office" class="panel active">
-<h2>🏢 Live Newsroom</h2>
-<p class="muted">Watch the team walk around, visit their desks, and work. These are original pixel-style placeholder characters, not official portraits.</p>
-<div class="office-shell">
-<div class="office-top"><strong>THAI GL NEWS HQ • FLOOR 01</strong><span>🟢 OFFICE OPEN</span></div>
-<div class="game-room" id="gameRoom">
-<div class="back-wall"><div class="window"></div><div class="shelf"></div><div class="wall-clock"></div><div class="plant">🪴</div></div>
-<div class="desk-unit one"></div><div class="desk-unit two"></div><div class="desk-unit three"></div><div class="desk-unit four"></div>
-<div class="desk-label one">BECKY • NEWS</div><div class="desk-label two">LOVE • FACT CHECK</div><div class="desk-label three">FILM • CAPTIONS</div><div class="desk-label four">CHARLOTTE • MANAGER</div>
-<div class="rug"></div><div class="sofa"></div><div class="coffee"></div>
-<div class="character walking" id="becky" style="--hair:#34233d;--dress:#e68bb8;left:12%;top:275px"><div class="name-tag">Becky</div><div class="talk-bubble"></div><div class="pixel-person"><div class="hair"></div><div class="face"></div><div class="eye"></div><div class="body-pixel"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div><div class="status-pill">scouting</div></div>
-<div class="character walking" id="love" style="--hair:#3b2b28;--dress:#83a8d9;left:36%;top:300px"><div class="name-tag">Love</div><div class="talk-bubble"></div><div class="pixel-person"><div class="hair"></div><div class="face"></div><div class="eye"></div><div class="body-pixel"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div><div class="status-pill">checking facts</div></div>
-<div class="character walking" id="film" style="--hair:#4a3026;--dress:#9bc99e;left:62%;top:300px"><div class="name-tag">Film</div><div class="talk-bubble"></div><div class="pixel-person"><div class="hair"></div><div class="face"></div><div class="eye"></div><div class="body-pixel"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div><div class="status-pill">writing</div></div>
-<div class="character walking" id="charlotte" style="--hair:#28243b;--dress:#d6a1e6;left:86%;top:275px"><div class="name-tag">Charlotte</div><div class="talk-bubble"></div><div class="pixel-person"><div class="hair"></div><div class="face"></div><div class="eye"></div><div class="body-pixel"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div></div><div class="status-pill">supervising</div></div>
+
+<section id="office" class="active">
+<h2>Live Office</h2>
+<p>Welcome to your Thai GL News headquarters!</p>
+<div id="officeCharacters">
+<span class="character">Becky</span>
+<span class="character">Freen</span>
+<span class="character">Milk</span>
+<span class="character">Love</span>
+<span class="character">Namtan</span>
+<span class="character">Film</span>
 </div>
-<div class="office-bottom"><span class="legend">🚶 Walking • 💻 Working • 🪑 Taking a break</span><button class="action" onclick="pauseOffice()">⏸ Pause / Resume</button></div>
-</div>
-<div class="card"><h3>💬 Team Conversation</h3><div id="conversation" class="speech"><strong>Becky:</strong> Sawasdee kha! Mee khao mai kha?<small>Hello! Is there any news?</small></div><span class="muted">The team chats automatically while working.</span></div>
+<p class="status">Office dashboard ready.</p>
 </section>
 
-<section id="monitor" class="panel">
-<h2>🔎 News Monitoring</h2>
-<div class="card">
-<p>Monitor your Thai GL artists and pairings.</p>
-<p id="dbStatus" class="muted">Connecting to Supabase...</p>
-<button class="action" onclick="loadWatchlistFromSupabase()">↻ Refresh from database</button>
-<textarea id="keywords" rows="8">EmiBonnie
-JanJingjing
-LenaMiu
-LookmheeSonya
-MeenBabe
-MilkLove
-NamtanFilm
-ViewMim</textarea>
-<button class="action" onclick="saveKeywords()">Save watchlist on this device</button>
-<p id="savedKeywords" class="muted"></p>
-</div>
-<div class="card"><h3>Sources</h3><p>Google News RSS discovery feed</p><p class="muted">Discoveries are collected by your Supabase monitoring function. X/Twitter is not connected yet.</p></div>
+<section id="news">
+<h2>News Monitoring</h2>
+<p>Manage your Thai GL news monitoring keywords.</p>
+<label>Watchlist keywords</label>
+<textarea id="keywords" placeholder="FreenBecky, MilkLove, NamtanFilm, EngLot..."></textarea>
+<button class="action" onclick="saveKeywords()">Save Keywords</button>
+<p id="savedKeywords"></p>
 </section>
 
-<section id="discoveries" class="panel">
-<h2>📰 Latest Discoveries</h2>
-<div class="card"><button class="action" onclick="loadMonitoringResults()">↻ Refresh discoveries</button><div id="monitoringResults" class="muted">Loading discoveries...</div></div>
+<section id="discoveries">
+<h2>Latest Discoveries</h2>
+<p>Your news discoveries will appear here.</p>
+<div id="discoveryList" class="card">No discoveries loaded yet.</div>
 </section>
 
-<section id="albums" class="panel">
-<h2>🖼️ Facebook Album Manager</h2>
-<div class="card">
-<label>Choose an album</label>
+<section id="albums">
+<h2>Facebook Albums</h2>
+<p>Select an album from your connected Facebook Page.</p>
+<button class="action" onclick="loadAlbums()">Refresh Facebook Albums</button>
+<label>Available albums</label>
 <select id="album">
-<option>MilkLove</option><option>NamtanFilm</option><option>FreenBecky</option><option>EngLot</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>JanJingjing</option><option>LenaMiu</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option><option>General Thai GL News</option>
+<option value="">Select an album</option>
 </select>
-<label>Add another album</label>
-<input id="newAlbum" placeholder="Enter album name">
-<button class="action" onclick="addAlbum()">Add album</button>
-<p class="muted">Album selection is currently local. Facebook uploads need your Page connection and permissions.</p>
-</div>
+<p id="albumStatus"></p>
 </section>
 
-<section id="captions" class="panel">
-<h2>✍️ Caption Creator</h2>
-<div class="card">
-<label>News or event details</label>
-<textarea id="news" rows="6" placeholder="Paste the announcement or caption here..."></textarea>
-
-<label>Choose post type</label>
+<section id="captions">
+<h2>Caption Creator</h2>
+<label>Post destination</label>
 <select id="postType" onchange="toggleAlbumChoice()">
-<option value="general">General Post — No album</option>
-<option value="album">Album Post — Save under an album</option>
+<option value="general">General post (no album)</option>
+<option value="album">Post to an album</option>
 </select>
 
 <div id="albumChoice" style="display:none">
-<label>Choose an album</label>
+<label>Choose Facebook album</label>
 <select id="captionAlbum">
-<option>MilkLove</option><option>NamtanFilm</option><option>FreenBecky</option><option>EngLot</option><option>LookmheeSonya</option><option>EmiBonnie</option><option>JanJingjing</option><option>LenaMiu</option><option>MeenBabe</option><option>ViewMim</option><option>Events & Fanmeetings</option><option>General Thai GL News</option>
+<option value="">Select an album</option>
 </select>
+<button class="action" onclick="loadAlbums()">Refresh Albums</button>
 </div>
 
-<button class="action" onclick="preparePost()">💾 Save draft</button>
-<p id="draftStatus" class="muted"></p>
-</div>
+<label>Caption and hashtags</label>
+<textarea id="news" placeholder="Write your Thai GL News caption here..."></textarea>
+<button class="action" onclick="preparePost()">Save as Draft</button>
+<p id="draftStatus"></p>
 </section>
 
-<section id="approval" class="panel">
-<h2>📣 Approval Queue</h2>
-<div class="card">
-<p>Your saved drafts will appear here for review.</p>
-<div id="draftList">No drafts yet.</div>
-</div>
+<section id="drafts">
+<h2>Saved Drafts</h2>
+<button class="action" onclick="showDrafts()">Refresh Drafts</button>
+<div id="draftList">Your saved drafts will appear here.</div>
 </section>
-</main>
-<footer>Thai GL News HQ 💗 Independent newsroom project</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// Supabase public client. Never put a service_role key in this file.
-const SUPABASE_URL = "https://razpfwshcptccyjwoxbx.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SUgOXKcXgye4vLBwkQ6PTQ_9o4NJlra";
-const supabaseClient = (window.supabase && window.supabase.createClient)
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-  : null;
-
-function showTab(id, button) {
-  const panel = document.getElementById(id);
-  if (!panel) return;
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  panel.classList.add('active');
-  if (button) button.classList.add('active');
-  if (id === 'discoveries') loadMonitoringResults();
-  if (id === 'approval') showDrafts();
-}
-
-async function loadWatchlistFromSupabase() {
-  const status = document.getElementById('dbStatus');
-  if (!supabaseClient) {
-    status.textContent = 'Supabase library did not load. Check your internet connection and refresh.';
-    return;
-  }
-  status.textContent = 'Connecting and loading your saved artist list...';
-  try {
-    const { data, error } = await supabaseClient
-      .from('gl_watchlist').select('name').eq('active', true).order('name', { ascending: true });
-    if (error) throw error;
-    if (!data || data.length === 0) {
-      status.textContent = 'Connected to Supabase, but the watchlist is empty.';
-      return;
-    }
-    document.getElementById('keywords').value = data.map(item => item.name).join('\n');
-    status.textContent = '🟢 Connected to Supabase • ' + data.length + ' artist/pair entries loaded.';
-  } catch (err) {
-    status.textContent = 'Connection problem: ' + (err.message || 'Please check your Supabase settings.');
-  }
-}
-
-async function loadMonitoringResults() {
-  const box = document.getElementById('monitoringResults');
-  if (!box) return;
-  if (!supabaseClient) {
-    box.textContent = 'Supabase library did not load. Check your internet connection and refresh.';
-    return;
-  }
-  box.textContent = 'Loading latest discoveries...';
-  try {
-    const { data, error } = await supabaseClient
-      .from('gl_monitoring_results')
-      .select('id,artist_name,source_name,source_url,post_text,status,published_at')
-      .order('published_at', { ascending: false }).limit(50);
-    if (error) throw error;
-    if (!data || data.length === 0) {
-      box.textContent = 'No discoveries yet.';
-      return;
-    }
-    box.innerHTML = data.map(item => {
-      const title = escapeHTML(item.post_text || 'Untitled discovery');
-      const artist = escapeHTML(item.artist_name || 'Unknown');
-      const source = escapeHTML(item.source_name || 'Unknown source');
-      const status = escapeHTML(item.status || 'pending');
-      const date = item.published_at ? escapeHTML(new Date(item.published_at).toLocaleString()) : 'Date unavailable';
-      const safeUrl = /^https?:\/\//i.test(item.source_url || '') ? item.source_url : '';
-      const link = safeUrl ? '<p><a href="' + escapeHTML(safeUrl) + '" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p>' : '';
-      return '<div class="card"><strong>' + artist + '</strong><p>' + title +
-        '</p><p class="muted">' + source + ' • ' + date +
-        '</p><p>Status: ' + status + '</p>' + link +
-        '<button class="action" type="button" data-discovery-id="' + escapeHTML(item.id) + '">✍️ Prepare Caption</button></div>';
-    }).join('');
-    box.onclick = function(event) {
-      const button = event.target.closest('[data-discovery-id]');
-      if (button) prepareDiscoveryCaption(button.dataset.discoveryId);
-    };
-  } catch (err) {
-    box.textContent = 'Could not load discoveries: ' + (err.message || 'Unknown error');
-  }
-}
-
-async function prepareDiscoveryCaption(id) {
-  if (!supabaseClient) {
-    alert('Supabase is not available. Please refresh and try again.');
-    return;
-  }
-  try {
-    const { data, error } = await supabaseClient
-      .from('gl_monitoring_results')
-      .select('artist_name,post_text,source_url').eq('id', id).single();
-    if (error) throw error;
-    document.getElementById('news').value = (data.post_text || '') + '\n\nSource: ' + (data.source_url || '');
-    const album = document.getElementById('captionAlbum');
-    const artistName = (data.artist_name || '').toLowerCase();
-    const match = [...album.options].find(option => option.value.toLowerCase() === artistName);
-    if (match) {
-      album.value = match.value;
-      document.getElementById('postType').value = 'album';
-    } else {
-      document.getElementById('postType').value = 'general';
-    }
-    toggleAlbumChoice();
-    showTab('captions', document.querySelector('nav button[onclick*="captions"]'));
-    document.getElementById('draftStatus').textContent = 'Article loaded! Review and edit your caption, then tap Save draft.';
-  } catch (err) {
-    alert('Could not prepare caption: ' + (err.message || 'Unknown error'));
-  }
-}
-
-function toggleAlbumChoice() {
-  const isAlbum = document.getElementById('postType').value === 'album';
-  document.getElementById('albumChoice').style.display = isAlbum ? 'block' : 'none';
-}
-
-const talks=[
-['Becky','Sawasdee kha! Mee khao mai kha?','Hello! Is there any news?'],
-['Love','Ror sakru na kha! Chan kamlang check yu kha.','Please wait! I am checking it.'],
-['Film','Chan ja tham caption hai kha!','I will prepare the caption!'],
-['Charlotte','Thuk khon phrom rue yang kha?','Is everyone ready?'],
-['Becky','Mee announcement mai ma kha!','A new announcement has arrived!']
-];
-let talkIndex=0;
-function nextTalk(){
-  talkIndex=(talkIndex+1)%talks.length;
-  let t=talks[talkIndex];
-  document.getElementById('conversation').innerHTML='<strong>'+t[0]+':</strong> '+t[1]+'<small>'+t[2]+'</small>';
-  let target={Becky:'becky',Love:'love',Film:'film',Charlotte:'charlotte'};
-  const person=document.getElementById(target[t[0]]);
-  if(person){
-    person.classList.add('working');
-    setTimeout(()=>person.classList.remove('working'),1800);
-  }
-}
-
-let officePaused=false;
-
-function pauseOffice(){
-  officePaused=!officePaused;
-  document.querySelectorAll('.character').forEach(person=>{
-    person.classList.toggle('walking',!officePaused);
+<section id="approval">
+<h2>Approval Queue</h2>
+<p>Review your drafts before publishing.</p>
+<div id="approvalList">No posts awaiting approval.</div>
+</section>
+  <script>
+function showSection(id){
+  document.querySelectorAll('main section').forEach(section=>{
+    section.classList.remove('active');
   });
-}
+  document.getElementById(id).classList.add('active');
 
-function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g,char=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[char]));
+  if(id==='drafts') showDrafts();
 }
 
 function saveKeywords(){
   const value=document.getElementById('keywords').value;
   localStorage.setItem('thaiGLWatchlist',value);
-  document.getElementById('savedKeywords').textContent='Watchlist saved on this device.';
+  document.getElementById('savedKeywords').textContent='Keywords saved!';
 }
 
-function addAlbum(){
-  const input=document.getElementById('newAlbum');
-  const name=input.value.trim();
-  if(!name){alert('Please enter an album name.');return;}
+function toggleAlbumChoice(){
+  const isAlbum=document.getElementById('postType').value==='album';
+  document.getElementById('albumChoice').style.display=
+    isAlbum?'block':'none';
+}
+
+async function loadAlbums(){
+  const status=document.getElementById('albumStatus');
+  status.textContent='Album connection needs configuration.';
+
+  /*
+    Connect your existing Supabase swift-api endpoint here.
+    The endpoint URL and response format must be confirmed
+    before retrieving real Facebook Page albums.
+  */
+
+  const saved=JSON.parse(localStorage.getItem('thaiGLAlbums')||'[]');
+
+  if(saved.length){
+    populateAlbums(saved);
+    status.textContent='Showing locally saved albums, not verified Facebook albums.';
+  }
+}
+
+function populateAlbums(albums){
   ['album','captionAlbum'].forEach(id=>{
     const select=document.getElementById(id);
-    const exists=[...select.options].some(o=>o.value.toLowerCase()===name.toLowerCase());
-    if(!exists){
+    select.innerHTML='<option value="">Select an album</option>';
+
+    albums.forEach(item=>{
       const option=document.createElement('option');
-      option.value=name;
-      option.textContent=name;
+      option.value=item.id;
+      option.textContent=item.name;
       select.add(option);
-    }
-    select.value=name;
+    });
   });
-  input.value='';
-  alert('Album added to the local dropdown.');
 }
 
 function preparePost(){
-  const news=document.getElementById('news').value.trim();
-  if(!news){alert('Please enter your news or event details first.');return;}
+  const text=document.getElementById('news').value.trim();
+
+  if(!text){
+    alert('Please enter your caption first.');
+    return;
+  }
 
   const type=document.getElementById('postType').value;
-  const album=type==='album'?document.getElementById('captionAlbum').value:'';
+  const album=type==='album'
+    ?document.getElementById('captionAlbum').value
+    :'';
+
+  if(type==='album'&&!album){
+    alert('Please select an album.');
+    return;
+  }
+
   const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
 
   drafts.unshift({
     id:Date.now(),
-    text:news,
-    type:type,
-    album:album,
-    created:new Date().toLocaleString()
+    text,
+    type,
+    album,
+    date:new Date().toLocaleString()
   });
 
   localStorage.setItem('thaiGLDrafts',JSON.stringify(drafts));
-  document.getElementById('draftStatus').textContent='Draft saved successfully!';
+
+  document.getElementById('draftStatus').textContent=
+    'Draft saved successfully!';
+
   document.getElementById('news').value='';
 }
 
 function showDrafts(){
-  const box=document.getElementById('draftList');
   const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
+  const box=document.getElementById('draftList');
 
   if(!drafts.length){
     box.textContent='No drafts yet.';
     return;
   }
 
-  box.innerHTML=drafts.map(d=>`
-    <div class="card">
-      <strong>${escapeHTML(d.type==='album'?'Album: '+d.album:'General post')}</strong>
-      <p>${escapeHTML(d.text)}</p>
-      <small>${escapeHTML(d.created)}</small><br>
-      <button class="action" onclick="deleteDraft(${Number(d.id)})">Delete draft</button>
-    </div>
-  `).join('');
-}
+  box.innerHTML='';
 
-function deleteDraft(id){
-  const drafts=JSON.parse(localStorage.getItem('thaiGLDrafts')||'[]');
-  localStorage.setItem('thaiGLDrafts',JSON.stringify(drafts.filter(d=>d.id!==id)));
-  showDrafts();
-}
+  drafts.forEach(draft=>{
+    const card=document.createElement('div');
+    card.className='card';
 
-function toggleAlbumChoice(){
-  const isAlbum=document.getElementById('postType').value==='album';
-  document.getElementById('albumChoice').style.display=isAlbum?'block':'none';
+    const content=document.createElement('p');
+    content.textContent=draft.text;
+
+    const date=document.createElement('small');
+    date.textContent=draft.date;
+
+    const remove=document.createElement('button');
+    remove.className='action';
+    remove.textContent='Delete Draft';
+    remove.onclick=()=>{
+      const updated=drafts.filter(d=>d.id!==draft.id);
+      localStorage.setItem('thaiGLDrafts',JSON.stringify(updated));
+      showDrafts();
+    };
+
+    card.append(content,date,document.createElement('br'),remove);
+    box.appendChild(card);
+  });
 }
 
 function startOffice(){
-  loadWatchlistFromSupabase();
-  loadMonitoringResults();
-  setInterval(()=>{
-    if(!officePaused){
-      document.querySelectorAll('.character').forEach(person=>{
-        const left=10+Math.random()*80;
-        const top=230+Math.random()*100;
-        person.style.left=left+'%';
-        person.style.top=top+'px';
-      });
-    }
-    nextTalk();
-  },5000);
+  const keywords=localStorage.getItem('thaiGLWatchlist');
+  if(keywords){
+    document.getElementById('keywords').value=keywords;
+  }
 }
 
 startOffice();
 </script>
+</main>
 </body>
 </html>
